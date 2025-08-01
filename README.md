@@ -1,70 +1,138 @@
-# Maattumo Enthengilum? - Tab Roaster 3000
+# Lmao You clicked that? 
 
-A fun Chrome extension that actually reads your Chrome tabs and roasts you in Malayalam! 🔥
+A savage Chrome extension that absolutely roasts you based on your browser habits. Think you're organized? Think again, you absolute disaster.
 
-## Features
+## 🌟 Features
 
-- **Real Tab Counting**: Actually reads your Chrome tabs (no more random numbers!)
-- **Content Analysis**: Analyzes the actual content of your open tabs
-- **AI-Powered Roasts**: Uses Google Gemini to generate personalized roasts based on your browsing content
-- **Smart Categorization**: Automatically categorizes tabs (social media, shopping, work, news)
-- **Clean UI**: Simplified, modern interface without excessive animations
-- **AI Advice**: Get useless but entertaining AI advice about your tab habits
+### 🔥 **Brutal Tab Analysis**
+- **Real-time tab counting** - No more fake numbers, we actually read your Chrome tabs
+- **Personal humiliation** - Get roasted about your specific browsing habits
+- **AI-powered roasts** - Using Google Gemini to generate savage, humanized roasts
+- **Tab title analysis** - We know what you're browsing and we're judging you
 
-## Installation
+### 📚 **Browsing History Analysis**
+- **Real history access** - Analyzes your actual browsing history from the last 24 hours
+- **History-specific roasts** - Different UI and roasts focused on your past internet behavior
+- **History statistics** - See your social media, work, and procrastination breakdown
+- **Past behavior roasting** - Get embarrassed about your digital footprint
 
-### As a Chrome Extension (Recommended)
+### 🧠 **Brainrot Mode**
+- **Maximum chaos** - Gen Alpha slang and absolute nonsense
+- **Chaotic roasts** - Random capitalization, excessive emojis, and unhinged content
+- **History brainrot** - Separate brainrot mode for your browsing history
+- **Skibidi energy** - Because why not?
 
-1. Download or clone this repository
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable "Developer mode" in the top right
-4. Click "Load unpacked" and select the folder containing these files
-5. The extension will appear in your Chrome toolbar
-6. Click the extension icon to open the Tab Roaster!
+### 🎨 **Dual UI Experience**
+- **Tab Roast Screen** - Blue/purple theme for current tab analysis
+- **History Screen** - Teal theme for past browsing behavior
+- **Different memes** - 🤡 for tabs, 📚 for history
+- **Separate AI sections** - Different advice for tabs vs history
 
-### As a Regular Web App
+## 🚀 Installation
 
-1. Simply open `index.html` in your browser
-2. Note: It will use estimated tab counts since it can't access Chrome's API directly
+1. **Download the extension files** to your computer
+2. **Open Chrome** and go to `chrome://extensions/`
+3. **Enable Developer Mode** (toggle in top right)
+4. **Click "Load unpacked"** and select the extension folder
+5. **Click the extension icon** and prepare to get roasted
 
-## How It Works
+## 🎯 How to Use
 
-- **Low Tabs (1-10)**: Mild roasts for the organized ones
-- **Medium Tabs (11-25)**: Moderate roasting for casual tab hoarders
-- **High Tabs (26-40)**: Serious roasting for tab addicts
-- **Extreme Tabs (40+)**: Maximum roasting for the ultimate tab collectors
+### **Roast My Open Tabs! 🔥**
+- Click the extension icon
+- Select "Roast My Open Tabs!"
+- Watch as we analyze your current tab chaos
+- Get personally humiliated about your browsing habits
 
-## Files
+### **📚 Roast My History**
+- Click the extension icon
+- Select "📚 Roast My History"
+- Experience a completely different UI
+- Get embarrassed about your past internet behavior
+- See your social media vs work vs procrastination stats
 
-- `index.html` - Main app interface
-- `script.js` - App logic and tab counting
-- `styles.css` - Clean, modern styling
-- `manifest.json` - Chrome extension configuration
-- `background.js` - Background service worker for tab access
-- `content-script.js` - Content script for communication
+### **🧠 Brainrot Mode**
+- Available on both tab and history screens
+- Click "🧠 Brainrot Mode" or "🧠 History Brainrot"
+- Experience maximum chaos and Gen Alpha nonsense
+- Get roasted in the most unhinged way possible
 
-## Usage
+## 🔧 Technical Features
 
-1. Click "Let's Do This! 🔥" to start
-2. Wait for the analysis (includes content extraction)
-3. See your actual tab count and get AI-powered roasts!
-4. Click "Roast Me Again! 🔥" for a new roast
-5. Click "Start Over 📚" to go back to start
+- **Chrome Extension API** - Real tab and history access
+- **Google Gemini AI** - Advanced AI-powered roasting
+- **Manifest V3** - Modern Chrome extension standards
+- **Real-time analysis** - No fake data, actual browser information
+- **Fallback systems** - Works even when APIs aren't available
 
-## AI Integration
+## 🎭 Roast Examples
 
-To enable AI-powered content analysis:
-1. Get a free Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Replace `'YOUR_GEMINI_API_KEY_HERE'` in `script.js` with your actual API key
-3. The AI will analyze your tab content and generate personalized roasts
+### **Regular Tab Roast:**
+```
+You absolute disaster, you're so embarrassing. Only 7 tabs? 
+You're a joke - your browsing habits are ridiculous. 
+You're hopeless at staying organized, you're a mess pretending to be productive.
+```
 
-**Note**: API key is hardcoded in the script and never sent to our servers.
+### **History Roast:**
+```
+You're a digital embarrassment. Your browsing history is a joke - 
+YouTube cooking videos between Reddit drama and Stack Overflow errors? 
+You're ridiculous, your past is a mess.
+```
 
-## Technical Notes
+### **Brainrot Mode:**
+```
+SKIBIDI MOMENT ALERT 🚨 You absolute disaster bestie fr fr 💀
+Your browsing habits are giving MAJOR main character energy but like... 
+in the worst way possible. You're so embarrassing, you're a joke.
+```
 
-- Uses Chrome Extension Manifest V3
-- Requires "tabs" permission to read actual tab count
-- Falls back to memory-based estimation if not running as extension
-- Clean, responsive design that works on mobile and desktop
+## 🛠️ Development
 
-Enjoy getting roasted! 🤡🔥 
+### **Files Structure:**
+```
+├── index.html          # Main extension popup
+├── script.js           # Core roasting logic
+├── styles.css          # UI styling
+├── manifest.json       # Extension configuration
+├── background.js       # Service worker
+├── content-script.js   # Content injection
+└── icon.png           # Extension icon
+```
+
+### **Key Features:**
+- **Tab detection** using `chrome.tabs.query`
+- **History analysis** using `chrome.history.search`
+- **AI integration** with Google Gemini API
+- **Dual UI system** for tabs vs history
+- **Brainrot mode** with Gen Alpha slang
+
+## 🎪 Why "Lmao You clicked that?"
+
+Because you did. You actually clicked on a Chrome extension that roasts you. You're reading this README right now. You're probably going to install it. You're a disaster and we love you for it.
+
+## 🔥 Permissions
+
+- **tabs** - To read your open tabs
+- **history** - To analyze your browsing history
+- **activeTab** - To access current tab information
+- **scripting** - For content analysis
+
+## 🎭 Disclaimer
+
+This extension is designed to be fun and embarrassing, not mean-spirited. All roasts are generated by AI and are meant to be humorous. If you can't take a joke about your browsing habits, maybe you should close some tabs first.
+
+## 🚀 Future Features
+
+- [ ] **Bookmark analysis** - Roast your saved pages
+- [ ] **Search history** - Analyze your Google searches
+- [ ] **Download history** - Judge your file downloads
+- [ ] **Custom roast themes** - Choose your roasting style
+- [ ] **Roast sharing** - Share your humiliation with friends
+
+---
+
+**Made with ❤️ and pure chaos by someone who probably has too many tabs open right now.**
+
+*"You clicked that? Lmao, yo."* 🔥
