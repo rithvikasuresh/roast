@@ -1,0 +1,360 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    width: 500px;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    min-width: 450px;
+    padding: 1rem;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Container */
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* Typography */
+.main-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #764ba2;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.welcome-text {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+
+
+/* Buttons */
+.btn {
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.5rem;
+    margin: 0.3rem;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.brainrot-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%) !important;
+    animation: brainrot-pulse 2s ease-in-out infinite;
+}
+
+.history-btn {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%) !important;
+    margin-top: 0.5rem;
+}
+
+@keyframes brainrot-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Loading Screen */
+.loading-title {
+    font-size: 1.5rem;
+    color: #667eea;
+    margin-bottom: 2rem;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.loading-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    animation: loading 2s ease-in-out;
+}
+
+.loading-text {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Roast Screen */
+.roast-title {
+    font-size: 1.5rem;
+    color: #667eea;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.tab-counter {
+    margin-bottom: 1.5rem;
+}
+
+.tab-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #667eea;
+    display: block;
+}
+
+.tab-label {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 0.3rem;
+}
+
+.roast-text {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    min-height: 3rem;
+    text-align: left;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+
+
+.ai-advice-section {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #667eea;
+}
+
+.ai-title {
+    color: #667eea;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ai-text {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* History Screen Styles */
+.history-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.history-counter {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    border-radius: 15px;
+    color: white;
+}
+
+.history-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.history-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.history-text {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    min-height: 3rem;
+    text-align: left;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #4ecdc4;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    flex: 1;
+    border-left: 4px solid #4ecdc4;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4ecdc4;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.history-advice-section {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #4ecdc4;
+}
+
+.history-ai-title {
+    color: #4ecdc4;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.history-ai-text {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.history-meme-section {
+    margin-bottom: 2rem;
+}
+
+.history-meme-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 4rem;
+}
+
+.meme-section {
+    margin-bottom: 2rem;
+}
+
+.meme-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 4rem;
+}
+
+.button-section {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Animations */
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+        margin: 0.5rem;
+    }
+    
+    .main-title {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .button-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .tab-number {
+        font-size: 2.5rem;
+    }
+} 

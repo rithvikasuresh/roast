@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Roaster Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .log {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tab Roaster 3000 - Debug Page</h1>
+    
+    <div class="debug-section">
+        <h2>Extension Status</h2>
+        <div id="extension-status">Checking...</div>
+        <button onclick="checkExtension()">Check Extension</button>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Tab Detection Test</h2>
+        <button onclick="testTabDetection()">Test Tab Detection</button>
+        <div id="tab-results">Click button to test</div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Console Log</h2>
+        <div id="console-log" class="log"></div>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <script>
+        // Override console.log to capture logs
+        const originalLog = console.log;
+        const logElement = document.getElementById('console-log');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            logElement.textContent += args.join(' ') + '\n';
+            logElement.scrollTop = logElement.scrollHeight;
+        };
+
+        function checkExtension() {
+            console.log('=== Extension Check ===');
+            console.log('chrome object exists:', typeof chrome !== 'undefined');
+            if (typeof chrome !== 'undefined') {
+                console.log('chrome.runtime exists:', typeof chrome.runtime !== 'undefined');
+                console.log('chrome.tabs exists:', typeof chrome.tabs !== 'undefined');
+                console.log('chrome.extension exists:', typeof chrome.extension !== 'undefined');
+            }
+            
+            const statusElement = document.getElementById('extension-status');
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                statusElement.innerHTML = '<span style="color: green;">✅ Extension detected</span>';
+            } else {
+                statusElement.innerHTML = '<span style="color: red;">❌ Extension not detected</span>';
+            }
+        }
+
+        async function testTabDetection() {
+            console.log('=== Tab Detection Test ===');
+            const resultsElement = document.getElementById('tab-results');
+            
+            try {
+                if (typeof chrome !== 'undefined' && chrome.tabs) {
+                    console.log('Direct tabs API available');
+                    const tabs = await chrome.tabs.query({});
+                    console.log('Direct query result:', tabs.length, 'tabs');
+                    resultsElement.innerHTML = `
+                        <h3>Direct API Results:</h3>
+                        <p>Tab count: ${tabs.length}</p>
+                        <p>First 5 tabs:</p>
+                        <ul>
+                            ${tabs.slice(0, 5).map(tab => `<li>${tab.title}</li>`).join('')}
+                        </ul>
+                    `;
+                } else if (typeof chrome !== 'undefined' && chrome.runtime) {
+                    console.log('Using background script');
+                    chrome.runtime.sendMessage({ action: 'getTabCount' }, (response) => {
+                        console.log('Background script response:', response);
+                        if (response) {
+                            resultsElement.innerHTML = `
+                                <h3>Background Script Results:</h3>
+                                <p>Tab count: ${response.tabCount}</p>
+                                <p>Tab titles: ${response.tabTitles ? response.tabTitles.length : 0} titles</p>
+                                <ul>
+                                    ${response.tabTitles ? response.tabTitles.map(title => `<li>${title}</li>`).join('') : '<li>No titles</li>'}
+                                </ul>
+                            `;
+                        } else {
+                            resultsElement.innerHTML = '<p style="color: red;">No response from background script</p>';
+                        }
+                    });
+                } else {
+                    resultsElement.innerHTML = '<p style="color: red;">No Chrome extension APIs available</p>';
+                }
+            } catch (error) {
+                console.log('Error in tab detection:', error);
+                resultsElement.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        function clearLog() {
+            logElement.textContent = '';
+        }
+
+        // Auto-check extension on load
+        window.addEventListener('load', () => {
+            checkExtension();
+        });
+    </script>
+</body>
+</html> 

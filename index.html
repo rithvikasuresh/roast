@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Roaster 3000 - Your Digital Life Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <h1 class="main-title">Tab Roaster Pro Max</h1>
+            <h2 class="subtitle">Your Digital Life Analyzer</h2>
+            <p class="welcome-text">Ready to get roasted about your tab habits? 🤔</p>
+            <div class="button-section">
+                <button id="start-btn" class="btn">Roast My Open Tabs! 🔥</button>
+                <button id="history-btn" class="btn history-btn">📚 Roast My History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen">
+        <div class="container">
+            <h2 class="loading-title">Analyzing your tabs...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Checking your browser addiction...</p>
+        </div>
+    </div>
+
+    <!-- Main Roast Screen -->
+    <div id="roast-screen" class="screen">
+        <div class="container">
+            <h1 class="roast-title">Your Tab Analysis Results</h1>
+            
+            <div class="tab-counter">
+                <span class="tab-number" id="tab-count">0</span>
+                <span class="tab-label">Tabs Open</span>
+            </div>
+
+            <div class="roast-message">
+                <p id="roast-text" class="roast-text">Loading your roast...</p>
+            </div>
+
+
+
+            <div class="ai-advice-section">
+                <h3 class="ai-title">🤖 AI Advice (Totally Useless)</h3>
+                <p id="ai-advice" class="ai-text">Our advanced AI is thinking...</p>
+            </div>
+
+            <div class="meme-section">
+                <div class="meme-display" id="meme-display">
+                    <div style="font-size: 3rem;">🤡</div>
+                </div>
+            </div>
+
+            <div class="button-section">
+                <button id="reset-btn" class="btn">Start Over 📚</button>
+                <button id="new-roast-btn" class="btn">Roast Me Again! 🔥</button>
+                <button id="brainrot-btn" class="btn brainrot-btn">🧠 Brainrot Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Roast Screen -->
+    <div id="history-screen" class="screen">
+        <div class="container">
+            <h1 class="history-title">Your Browsing History Analysis</h1>
+            
+
+
+            <div class="history-message">
+                <p id="history-text" class="history-text">Analyzing your digital footprint...</p>
+            </div>
+
+            <div class="history-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="social-count">0</span>
+                    <span class="stat-label">Social Media</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="work-count">0</span>
+                    <span class="stat-label">Work Sites</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="procrastination-count">0</span>
+                    <span class="stat-label">Procrastination</span>
+                </div>
+            </div>
+
+            <div class="history-advice-section">
+                <h3 class="history-ai-title">🤖 AI History Analysis</h3>
+                <p id="history-ai-advice" class="history-ai-text">Our AI is digging through your past...</p>
+            </div>
+
+            <div class="history-meme-section">
+                <div class="history-meme-display" id="history-meme-display">
+                    <div style="font-size: 3rem;">📚</div>
+                </div>
+            </div>
+
+            <div class="button-section">
+                <button id="history-reset-btn" class="btn">Start Over 📚</button>
+                <button id="history-new-roast-btn" class="btn">Roast My History Again! 🔥</button>
+                <button id="history-brainrot-btn" class="btn brainrot-btn">🧠 History Brainrot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="troll-audio" preload="auto">
+        <source src="assets/audio/troll-sound.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="roast-audio" preload="auto">
+        <source src="assets/audio/roast-sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html> 
